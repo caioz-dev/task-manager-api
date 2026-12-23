@@ -3,7 +3,7 @@ services:
     image: postgres:15
     environment:
       POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no .env}
       POSTGRES_DB: taskmanager
     volumes:
       - postgres_data:/var/lib/postgresql/data
@@ -18,8 +18,8 @@ services:
     ports:
       - "8000:8000"
     environment:
-      DATABASE_URL: postgresql://postgres:postgres@db:5432/taskmanager
-      SECRET_KEY: troque-por-uma-chave-secreta-forte
+      DATABASE_URL: postgresql://postgres:${POSTGRES_PASSWORD:?Defina POSTGRES_PASSWORD no .env}@db:5432/taskmanager
+      SECRET_KEY: ${SECRET_KEY:?Defina SECRET_KEY no .env}
     depends_on:
       db:
         condition: service_healthy
