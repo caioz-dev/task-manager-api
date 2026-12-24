@@ -6,7 +6,7 @@ API REST para gerenciamento de tarefas com autenticação JWT, construída com F
 
 - **Python 3.14** + **FastAPI**
 - **PostgreSQL 15** com **SQLAlchemy** (ORM) e **Alembic** (migrações)
-- **JWT** via `python-jose`, senhas com `bcrypt`
+- **JWT** via `PyJWT`, senhas com `bcrypt`
 - **Pydantic** para validação de schemas
 - **Uvicorn** como servidor ASGI
 - **Docker** + **docker-compose** para ambiente containerizado

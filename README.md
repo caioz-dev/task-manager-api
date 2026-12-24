@@ -9,7 +9,7 @@ API REST para gerenciamento de tarefas com autenticação JWT, construída com F
 - **PostgreSQL** — banco de dados relacional
 - **SQLAlchemy** — ORM para mapeamento objeto-relacional
 - **Alembic** — migrações de banco de dados
-- **python-jose** — geração e validação de tokens JWT
+- **PyJWT** — geração e validação de tokens JWT
 - **bcrypt** — hash seguro de senhas
 - **Pydantic** — validação de dados e schemas
 - **Uvicorn** — servidor ASGI
