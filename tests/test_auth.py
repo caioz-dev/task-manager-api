@@ -31,6 +31,7 @@ class AuthServiceTests(unittest.TestCase):
         self.assertIsNotNone(payload)
         self.assertEqual(payload["sub"], "42")
         self.assertIn("exp", payload)
+        self.assertIsInstance(payload.get("jti"), str)
 
         header = jwt.get_unverified_header(token)
         self.assertEqual(header["alg"], ALGORITHM)

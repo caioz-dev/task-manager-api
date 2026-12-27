@@ -13,18 +13,19 @@ router = APIRouter(prefix="/users", tags=["Users"])
 @router.post("/", response_model=UserResponse, status_code=status.HTTP_201_CREATED)
 def create_user(user: UserCreate, request: Request, db: Session = Depends(get_db)):
     ip = request.client.host if request.client else "?"
-    wait = register_limiter.seconds_remaining(ip)
+    wait = register_limiter.seconds_remaining(db, ip)
     if wait:
         raise HTTPException(
             status_code=status.HTTP_429_TOO_MANY_REQUESTS,
             detail=f"Muitas tentativas de cadastro. Aguarde {wait} segundos.",
         )
-    register_limiter.register_attempt(ip)
+    register_limiter.register_attempt(db, ip)
     existing_user = db.query(User).filter(User.email == user.email).first()
     if existing_user:
+        # Mensagem genérica: não confirma se o email já tem conta.
         raise HTTPException(
             status_code=status.HTTP_400_BAD_REQUEST,
-            detail="Email já cadastrado",
+            detail="Não foi possível concluir o cadastro com esses dados.",
         )
     new_user = User(
         name=user.name,

@@ -102,6 +102,7 @@ docker-compose down -v
 | Método | Rota | Descrição | Autenticação |
 |--------|------|-----------|:---:|
 | POST | `/auth/login` | Login com email e senha | Não |
+| POST | `/auth/logout` | Revoga o token atual (logout) | Sim |
 
 ### Usuários
 
@@ -220,7 +221,9 @@ task-manager-api/
 │   ├── dependencies.py     # Dependência get_current_user (JWT)
 │   ├── models/
 │   │   ├── user.py         # Modelo User
-│   │   └── task.py         # Modelo Task
+│   │   ├── task.py         # Modelo Task
+│   │   ├── rate_limit.py   # Tentativas para o limite de requisições
+│   │   └── revoked_token.py # Tokens JWT revogados no logout
 │   ├── routes/
 │   │   ├── auth.py         # Rotas de autenticação
 │   │   ├── users.py        # Rotas de usuários
@@ -229,7 +232,8 @@ task-manager-api/
 │   │   ├── user.py         # Schemas Pydantic de usuário
 │   │   └── task.py         # Schemas Pydantic de tarefa
 │   └── services/
-│       └── auth.py         # JWT e hash de senha
+│       ├── auth.py         # JWT e hash de senha
+│       └── rate_limit.py   # Limite de tentativas persistido no banco
 ├── database.py             # Configuração do SQLAlchemy
 ├── main.py                 # Entrypoint da aplicação
 ├── requirements.txt        # Dependências
